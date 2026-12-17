@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@300;400;600;800&family=Bungee&family=Bungee+Shade&family=Orbitron:wght@700;900&family=Luckiest+Guy&family=Comic+Neue:wght@700&family=Alfa+Slab+One&family=Oswald:wght@500;700&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=202612162049" />
-  <link rel="stylesheet" href="skins.css?v=202612162049" />
+  <link rel="stylesheet" href="style.css?v=202612162057" />
+  <link rel="stylesheet" href="skins.css?v=202612162057" />
   <script>
     // apply saved skin before paint to avoid a flash
     (function () {
@@ -70,6 +70,7 @@
     <div class="ball" aria-hidden="true"></div>
     <h1 class="logo" data-text="NBA TONIGHT">NBA<span>TONIGHT</span></h1>
     <p class="tagline">★ WHAT'S ON ★ WHERE TO WATCH ★</p>
+    <button class="get-app" id="getApp" hidden>📲 GET THE APP</button>
     <div class="clock" id="clock" aria-hidden="true"></div>
   </header>
 
@@ -98,9 +99,49 @@
 
   <footer class="foot">
     <p>Showing national TV games + your team · Times in your local time zone · Data from ESPN · Auto-refreshes every 60s</p>
+    <p><button class="linkish" id="getApp2" hidden>📲 Install TONIGHT as an app</button></p>
     <p class="hi">HI-SCORE <span id="count">000</span> GAMES · PRESS ▶ FOR TOMORROW</p>
   </footer>
 
-  <script src="app.js?v=202612162049"></script>
+  <dialog class="install" id="installDlg" aria-labelledby="installTitle">
+    <button class="install-x" id="installClose" aria-label="Close">✕</button>
+    <img class="install-icon" src="icons/icon-192.png" alt="" width="84" height="84" />
+    <h2 id="installTitle">TAKE TONIGHT WITH YOU</h2>
+    <p class="install-lead">Install TONIGHT as an app on your phone or computer. It's free, there's no app store, and it takes about 10 seconds.</p>
+    <ul class="install-perks">
+      <li><b>Its own icon</b> on your home screen, dock or taskbar</li>
+      <li><b>Opens full screen</b>, no browser bar</li>
+      <li><b>Works offline</b>: shows the last slate you loaded</li>
+      <li><b>Always up to date</b>: new features arrive on their own</li>
+      <li><b>No account, nothing to download from a store</b>. Remove it like any other app</li>
+    </ul>
+    <button class="install-now" id="installNow" hidden>⬇ INSTALL NOW</button>
+    <div class="install-tabs" role="tablist">
+      <button role="tab" data-os="ios">iPhone / iPad</button>
+      <button role="tab" data-os="android">Android</button>
+      <button role="tab" data-os="desktop">Computer</button>
+    </div>
+    <ol class="install-steps" data-os="ios">
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button <span class="key">⬆︎</span> (bottom of the screen on iPhone, top on iPad).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b> <span class="key">⊞</span>.</li>
+      <li>Tap <b>Add</b>. TONIGHT is now on your home screen.</li>
+    </ol>
+    <ol class="install-steps" data-os="android" hidden>
+      <li>Open this page in <b>Chrome</b>.</li>
+      <li>Tap the <b>⋮</b> menu in the top-right corner.</li>
+      <li>Tap <b>Install app</b> (it may say <b>Add to Home screen</b>).</li>
+      <li>Tap <b>Install</b>. Long-press the icon for NBA, NFL, NHL and college shortcuts.</li>
+    </ol>
+    <ol class="install-steps" data-os="desktop" hidden>
+      <li><b>Chrome or Edge:</b> click the install icon <span class="key">⊕</span> at the right end of the address bar.</li>
+      <li>No icon? Chrome: <b>⋮ → Cast, save and share → Install page as app</b>. Edge: <b>… → Apps → Install this site as an app</b>.</li>
+      <li><b>Safari on Mac:</b> <b>File → Add to Dock</b>.</li>
+      <li>Firefox can't install web apps yet, so use Chrome, Edge or Safari for this part.</li>
+    </ol>
+    <p class="install-fine">Technically it's a <i>Progressive Web App</i>, a website that installs and runs like an app.</p>
+  </dialog>
+
+  <script src="app.js?v=202612162057"></script>
 </body>
 </html>

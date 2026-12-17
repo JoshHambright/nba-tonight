@@ -302,6 +302,51 @@ addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
 addEventListener("offline", syncOnline);
 syncOnline();
 
+// ---------- "Get the app" explainer ----------
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+let deferredPrompt = null;
+const dlg = $("#installDlg");
+
+function showOS(os) {
+  document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.setAttribute("aria-selected", b.dataset.os === os));
+  document.querySelectorAll(".install-steps").forEach((ol) => { ol.hidden = ol.dataset.os !== os; });
+}
+function syncInstallUI() {
+  const installed = isInstalled();
+  $("#getApp").hidden = installed;
+  $("#getApp2").hidden = installed;
+  $("#installNow").hidden = !deferredPrompt;
+}
+function openInstall() {
+  showOS(isIOS ? "ios" : isAndroid ? "android" : "desktop");
+  syncInstallUI();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("#getApp").addEventListener("click", openInstall);
+$("#getApp2").addEventListener("click", openInstall);
+$("#installClose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", (e) => { // tap outside the box (the backdrop) to close
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+});
+document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.addEventListener("click", () => showOS(b.dataset.os)));
+
+// Chrome / Edge / Android: offer the browser's own one-tap install
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallUI(); });
+$("#installNow").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice.catch(() => {});
+  deferredPrompt = null;
+  syncInstallUI();
+});
+addEventListener("appinstalled", () => { deferredPrompt = null; if (dlg.open) dlg.close(); syncInstallUI(); });
+matchMedia("(display-mode: standalone)").addEventListener?.("change", syncInstallUI);
+syncInstallUI();
+
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
 }
@@ -343,6 +388,51 @@ addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
 addEventListener("offline", syncOnline);
 syncOnline();
 
+// ---------- "Get the app" explainer ----------
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+let deferredPrompt = null;
+const dlg = $("#installDlg");
+
+function showOS(os) {
+  document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.setAttribute("aria-selected", b.dataset.os === os));
+  document.querySelectorAll(".install-steps").forEach((ol) => { ol.hidden = ol.dataset.os !== os; });
+}
+function syncInstallUI() {
+  const installed = isInstalled();
+  $("#getApp").hidden = installed;
+  $("#getApp2").hidden = installed;
+  $("#installNow").hidden = !deferredPrompt;
+}
+function openInstall() {
+  showOS(isIOS ? "ios" : isAndroid ? "android" : "desktop");
+  syncInstallUI();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("#getApp").addEventListener("click", openInstall);
+$("#getApp2").addEventListener("click", openInstall);
+$("#installClose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", (e) => { // tap outside the box (the backdrop) to close
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+});
+document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.addEventListener("click", () => showOS(b.dataset.os)));
+
+// Chrome / Edge / Android: offer the browser's own one-tap install
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallUI(); });
+$("#installNow").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice.catch(() => {});
+  deferredPrompt = null;
+  syncInstallUI();
+});
+addEventListener("appinstalled", () => { deferredPrompt = null; if (dlg.open) dlg.close(); syncInstallUI(); });
+matchMedia("(display-mode: standalone)").addEventListener?.("change", syncInstallUI);
+syncInstallUI();
+
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
 }
@@ -383,6 +473,51 @@ const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
 addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
 addEventListener("offline", syncOnline);
 syncOnline();
+
+// ---------- "Get the app" explainer ----------
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+let deferredPrompt = null;
+const dlg = $("#installDlg");
+
+function showOS(os) {
+  document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.setAttribute("aria-selected", b.dataset.os === os));
+  document.querySelectorAll(".install-steps").forEach((ol) => { ol.hidden = ol.dataset.os !== os; });
+}
+function syncInstallUI() {
+  const installed = isInstalled();
+  $("#getApp").hidden = installed;
+  $("#getApp2").hidden = installed;
+  $("#installNow").hidden = !deferredPrompt;
+}
+function openInstall() {
+  showOS(isIOS ? "ios" : isAndroid ? "android" : "desktop");
+  syncInstallUI();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("#getApp").addEventListener("click", openInstall);
+$("#getApp2").addEventListener("click", openInstall);
+$("#installClose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", (e) => { // tap outside the box (the backdrop) to close
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+});
+document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.addEventListener("click", () => showOS(b.dataset.os)));
+
+// Chrome / Edge / Android: offer the browser's own one-tap install
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallUI(); });
+$("#installNow").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice.catch(() => {});
+  deferredPrompt = null;
+  syncInstallUI();
+});
+addEventListener("appinstalled", () => { deferredPrompt = null; if (dlg.open) dlg.close(); syncInstallUI(); });
+matchMedia("(display-mode: standalone)").addEventListener?.("change", syncInstallUI);
+syncInstallUI();
 
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
@@ -438,6 +573,51 @@ const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
 addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
 addEventListener("offline", syncOnline);
 syncOnline();
+
+// ---------- "Get the app" explainer ----------
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+let deferredPrompt = null;
+const dlg = $("#installDlg");
+
+function showOS(os) {
+  document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.setAttribute("aria-selected", b.dataset.os === os));
+  document.querySelectorAll(".install-steps").forEach((ol) => { ol.hidden = ol.dataset.os !== os; });
+}
+function syncInstallUI() {
+  const installed = isInstalled();
+  $("#getApp").hidden = installed;
+  $("#getApp2").hidden = installed;
+  $("#installNow").hidden = !deferredPrompt;
+}
+function openInstall() {
+  showOS(isIOS ? "ios" : isAndroid ? "android" : "desktop");
+  syncInstallUI();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("#getApp").addEventListener("click", openInstall);
+$("#getApp2").addEventListener("click", openInstall);
+$("#installClose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", (e) => { // tap outside the box (the backdrop) to close
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+});
+document.querySelectorAll(".install-tabs [data-os]").forEach((b) => b.addEventListener("click", () => showOS(b.dataset.os)));
+
+// Chrome / Edge / Android: offer the browser's own one-tap install
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallUI(); });
+$("#installNow").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice.catch(() => {});
+  deferredPrompt = null;
+  syncInstallUI();
+});
+addEventListener("appinstalled", () => { deferredPrompt = null; if (dlg.open) dlg.close(); syncInstallUI(); });
+matchMedia("(display-mode: standalone)").addEventListener?.("change", syncInstallUI);
+syncInstallUI();
 
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));

@@ -313,3 +313,55 @@ html:not([data-skin="retro"]) .hidden-note { font-size: 14px; }
   .masthead { padding-top: calc(48px + env(safe-area-inset-top)); }
   .skinbar { top: calc(12px + env(safe-area-inset-top)); }
 }
+
+/* ---------- "Get the app" button + install explainer ---------- */
+.get-app {
+  margin-top: 16px; cursor: pointer;
+  font-family: var(--pixel); font-size: 11px; letter-spacing: 1px;
+  padding: 10px 16px; color: var(--edge, #000); background: var(--teal);
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--edge);
+}
+.get-app[hidden], .linkish[hidden] { display: none; }
+.get-app:hover { transform: translate(-1px, -1px); }
+.linkish { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+.install {
+  width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  margin: auto; padding: 26px 22px 20px; position: relative;
+  background: var(--bg); color: var(--ink);
+  border: 4px solid var(--ink); border-radius: 10px; box-shadow: 8px 8px 0 var(--edge);
+  font-family: var(--term); font-size: 18px; line-height: 1.35; text-align: left;
+}
+.install::backdrop { background: rgba(5, 2, 15, .72); backdrop-filter: blur(3px); }
+html:not([data-skin="retro"]) .install { font-size: 15px; }
+.install-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: var(--ink); font-size: 22px; cursor: pointer; }
+.install-icon { display: block; margin: 0 auto 12px; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.install h2 { font-family: var(--pixel); font-size: 18px; text-align: center; color: var(--pink); margin-bottom: 10px; line-height: 1.4; }
+html:not([data-skin="retro"]) .install h2 { font-size: 22px; }
+.install-lead { text-align: center; color: var(--muted); margin-bottom: 14px; }
+.install-perks { list-style: none; margin: 0 0 16px; display: grid; gap: 6px; }
+.install-perks li::before { content: "✓ "; color: var(--teal); font-weight: bold; }
+.install-now {
+  display: block; width: 100%; margin: 0 0 16px; padding: 14px; cursor: pointer;
+  font-family: var(--pixel); font-size: 14px; color: #0d0518; background: var(--yellow);
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--edge);
+}
+.install-now[hidden] { display: none; }
+.install-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.install-tabs button {
+  flex: 1; padding: 9px 4px; cursor: pointer; font: inherit; font-size: .85em;
+  color: var(--ink); background: transparent; border: 2px solid var(--muted); border-radius: 6px;
+}
+.install-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.install-steps { padding-left: 22px; display: grid; gap: 8px; margin-bottom: 14px; }
+.install-steps[hidden] { display: none; }
+.install-steps li::marker { color: var(--pink); font-weight: bold; }
+.key { display: inline-block; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-size: .9em; }
+.install-fine { font-size: .8em; color: var(--muted); text-align: center; }
+/* skins with see-through or same-as-text backgrounds */
+html[data-skin="y2k"] .install { background: #f6efff; }
+html[data-skin="modern"] .install { background: #12161f; border-width: 1px; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+html[data-skin="zerog"] .install { background: #0a0620; border-width: 1px; border-color: var(--teal); }
+html[data-skin="minimal"] .install { border-width: 1px; border-radius: 0; box-shadow: none; }
+html[data-skin="card"] .install { background: var(--bg2); }
+html[data-skin="maximal"] .install, html[data-skin="cartoon"] .install, html[data-skin="toy3d"] .install { background: #fff; }

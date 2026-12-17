@@ -2,7 +2,7 @@
 // - App files: network first (so pushes show up right away), cached copy when offline.
 // - ESPN scoreboards: network first, last saved slate when offline.
 // - Team logos and fonts: cache first (they rarely change).
-const VERSION = "tonight-v1";
+const VERSION = "tonight-v2";
 const SHELL = [
   "./",
   "./index.html",
