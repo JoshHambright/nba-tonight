@@ -1,0 +1,25 @@
+{
+  "name": "Tonight · What's On & Where to Watch",
+  "short_name": "Tonight",
+  "description": "Tonight's NBA, NHL, NFL, MLB, WNBA, MLS and college games, and the channels showing them.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0b2e",
+  "theme_color": "#1a0b2e",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "NBA tonight", "short_name": "NBA", "url": "./?league=nba", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "NFL", "short_name": "NFL", "url": "./?league=nfl", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "NHL tonight", "short_name": "NHL", "url": "./?league=nhl", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "College Football", "short_name": "CFB", "url": "./?league=ncaaf", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

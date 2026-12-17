@@ -287,7 +287,26 @@ function schedule() {
 function shift(days) {
   const d = new Date(state.day); d.setDate(d.getDate() + days);
   state.day = startOfDay(d);
-  load();
+  // ---------- installable app ----------
+// Match the phone's status bar / title bar to the current skin.
+function syncThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() ||
+             getComputedStyle(document.body).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg.length > 9 ? bg.slice(0, 7) : bg);
+}
+skinSel.addEventListener("change", syncThemeColor);
+syncThemeColor();
+
+const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
+addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
+addEventListener("offline", syncOnline);
+syncOnline();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+}
+
+load();
 }
 
 // ---------- events ----------
@@ -309,7 +328,26 @@ gamesEl.addEventListener("click", (e) => {
   if (go) {
     const v = go.dataset.goto;
     state.day = new Date(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8));
-    load();
+    // ---------- installable app ----------
+// Match the phone's status bar / title bar to the current skin.
+function syncThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() ||
+             getComputedStyle(document.body).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg.length > 9 ? bg.slice(0, 7) : bg);
+}
+skinSel.addEventListener("change", syncThemeColor);
+syncThemeColor();
+
+const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
+addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
+addEventListener("offline", syncOnline);
+syncOnline();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+}
+
+load();
   }
 });
 document.addEventListener("keydown", (e) => {
@@ -331,7 +369,26 @@ $("#league").addEventListener("change", (e) => {
   url.searchParams.set("league", league);
   history.replaceState(null, "", url);
   applyLeague();
-  load();
+  // ---------- installable app ----------
+// Match the phone's status bar / title bar to the current skin.
+function syncThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() ||
+             getComputedStyle(document.body).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg.length > 9 ? bg.slice(0, 7) : bg);
+}
+skinSel.addEventListener("change", syncThemeColor);
+syncThemeColor();
+
+const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
+addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
+addEventListener("offline", syncOnline);
+syncOnline();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+}
+
+load();
 });
 applyLeague();
 
@@ -366,5 +423,24 @@ const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString([],
 tick(); setInterval(tick, 1000);
 
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load({ quiet: true }); });
+
+// ---------- installable app ----------
+// Match the phone's status bar / title bar to the current skin.
+function syncThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() ||
+             getComputedStyle(document.body).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg.length > 9 ? bg.slice(0, 7) : bg);
+}
+skinSel.addEventListener("change", syncThemeColor);
+syncThemeColor();
+
+const syncOnline = () => { $("#offline").hidden = navigator.onLine; };
+addEventListener("online", () => { syncOnline(); load({ quiet: true }); });
+addEventListener("offline", syncOnline);
+syncOnline();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+}
 
 load();

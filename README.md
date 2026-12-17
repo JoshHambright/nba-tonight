@@ -14,6 +14,16 @@ A retro, synthwave-arcade web app that shows tonight's NBA, WNBA, NHL, MLB, NFL 
 - ◀ ▶ buttons (or arrow keys) to browse other days
 - 12 skins with a picker in the top-right (your choice is remembered; share one with `?skin=cable`): Arcade, Modern, Simple, Minimalist, Maximalist, Y2K, Saturday Morning, Trading Card, Cable Guide, Scoreboard, Toy Box 3D, Zero-G 3D
 
+## Install it as an app
+
+It's a Progressive Web App, so you can install it like a native app with no app store:
+
+- **iPhone / iPad:** open the site in Safari, tap **Share → Add to Home Screen**.
+- **Android:** open it in Chrome, tap **⋮ → Install app** (or accept the install prompt).
+- **Desktop Chrome / Edge:** click the install icon at the right end of the address bar (or **⋮ → Cast, save and share → Install page as app**).
+
+Installed, it opens full-screen with its own icon, keeps the last loaded slate for offline use, and long-pressing the icon (Android/desktop) offers shortcuts to NBA, NFL, NHL and College Football.
+
 ## Deploy to GitHub Pages
 
 1. Create a new public repo (for example, `nba-tonight`) and push these files to the `main` branch.
